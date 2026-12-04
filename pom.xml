@@ -11,6 +11,7 @@
 
     <modules>
         <module>aspectj-demo</module>
+        <module>spring-aop-demo</module>
     </modules>
 
     <properties>

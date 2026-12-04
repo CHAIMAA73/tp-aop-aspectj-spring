@@ -23,11 +23,6 @@ public class LoggingAspect {
                 + " | Arguments : " + Arrays.toString(joinPoint.getArgs()));
     }
 
-    @After("metierMethods()")
-    public void apres(JoinPoint joinPoint) {
-        System.out.println("[LOG - AFTER] Après " + joinPoint.getSignature().getName());
-    }
-
     @Around("metierMethods()")
     public Object duree(ProceedingJoinPoint joinPoint) throws Throwable {
         long debut = System.nanoTime();
@@ -36,5 +31,10 @@ public class LoggingAspect {
         System.out.println("[LOG - AROUND] Durée de " + joinPoint.getSignature().getName()
                 + " : " + (fin - debut) / 1_000_000.0 + " ms");
         return resultat;
+    }
+
+    @After("metierMethods()")
+    public void apres(JoinPoint joinPoint) {
+        System.out.println("[LOG - AFTER] Après " + joinPoint.getSignature().getName());
     }
 }

@@ -1,6 +1,7 @@
 package ma.enset.springaop;
 
 import ma.enset.springaop.metier.IMetier;
+import ma.enset.springaop.security.SecurityContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
 public class Application {
@@ -9,6 +10,7 @@ public class Application {
                 new AnnotationConfigApplicationContext(AppConfig.class);
         IMetier metier = context.getBean(IMetier.class);
 
+        SecurityContext.authenticate("admin", "1234", new String[]{"USER", "ADMIN"});
         System.out.println("Classe de l'objet injecté : " + metier.getClass().getName());
 
         System.out.println("\n===== Test 1 : process() =====");
